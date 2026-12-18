@@ -391,9 +391,9 @@ export default function App() {
                     <div className="flex items-start gap-3">
                       <MapPin className="w-5 h-5 text-[#D99B52] shrink-0 mt-0.5" />
                       <div>
-                        <div className="font-semibold text-white">Gdynia / Suchy Dwór</div>
+                        <div className="font-semibold text-white">CarGlow Detailing · ul. Apollina 31, Gdynia</div>
                         <div className="text-[#9CA3AF]">
-                          Dokładny adres stanowiska i dojazd do potwierdzenia przy uruchomieniu strony
+                          Lokalizacja do potwierdzenia (rejon Gdynia / Suchy Dwór)
                         </div>
                       </div>
                     </div>
@@ -470,9 +470,9 @@ export default function App() {
 
                 <div className="mt-8 rounded-xl bg-[#0A0B0D] border border-white/10 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <div className="text-xs text-[#9CA3AF]">Rejon realizacji usług</div>
+                    <div className="text-xs text-[#9CA3AF]">Wizytówka Google Maps (do potwierdzenia)</div>
                     <div className="text-base font-bold text-white mt-0.5">
-                      Gdynia · Chwarzno-Wiczlino / Suchy Dwór
+                      CarGlow Detailing · ul. Apollina 31, Gdynia
                     </div>
                   </div>
                   <a
