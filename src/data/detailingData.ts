@@ -1,0 +1,193 @@
+export type GalleryCategory = 'Wszystkie' | 'Korekta lakieru' | 'Ceramika' | 'Wnętrze' | 'Detale';
+
+export interface DetailingService {
+  id: string;
+  title: string;
+  description: string;
+  badge?: string;
+  highlights: string[];
+}
+
+export interface GalleryItem {
+  id: string;
+  title: string;
+  category: Exclude<GalleryCategory, 'Wszystkie'>;
+  image: string;
+  caption: string;
+}
+
+export interface PackageOption {
+  id: string;
+  name: string;
+  subtitle: string;
+  priceLabel: string;
+  items: string[];
+}
+
+export const CLIENT_NAME = 'Car Detailing Konrad Lichtenstein';
+export const CLIENT_EMAIL = 'kokus.licht@gmail.com';
+export const CLIENT_MAILTO = `mailto:${CLIENT_EMAIL}?subject=${encodeURIComponent(
+  'Zapytanie o wycenę auto detailingu — Gdynia'
+)}`;
+export const CLIENT_MAPS_URL =
+  'https://www.google.com/maps/search/?api=1&query=Car+Detailing+Konrad+Lichtenstein+Gdynia';
+
+export const DETAILING_SERVICES: DetailingService[] = [
+  {
+    id: 'korekta',
+    title: 'Korekta i polerowanie lakieru',
+    description:
+      'Wieloetapowe lub jednoetapowe odświeżenie lakieru przywracające głębię koloru oraz przejrzystość bez hologramów.',
+    highlights: [
+      'Usunięcie rys eksploatacyjnych i zmatowień',
+      'Inspekcja lakieru pod oświetleniem kontrolnym',
+      'Przygotowanie powierzchni pod zabezpieczenie',
+    ],
+  },
+  {
+    id: 'powloki',
+    title: 'Powłoki ceramiczne i kwarcowe',
+    description:
+      'Długotrwała ochrona lakieru przed chemią drogową, promieniowaniem UV i drobnymi zarysowaniami.',
+    highlights: [
+      'Wyraźny efekt hydrofobowy i łatwiejsze mycie',
+      'Podbicie szklistości i głębi koloru',
+      'Dobór powłoki do sposobu użytkowania auta',
+    ],
+  },
+  {
+    id: 'mycie',
+    title: 'Zaawansowane mycie detailingowe',
+    description:
+      'Bezpieczna pielęgnacja nadwozia z dekontaminacją chemiczną i mechaniczną wszystkich zakamarków.',
+    highlights: [
+      'Usunięcie lotnej rdzy, smoły i osadów drogowych',
+      'Bezpieczne mycie na dwa wiadra i osuszanie',
+      'Doczyszczenie wnęk, uszczelek oraz felg',
+    ],
+  },
+  {
+    id: 'wnetrze',
+    title: 'Renowacja i pielęgnacja wnętrza',
+    description:
+      'Dokładne czyszczenie kabiny, pranie tapicerki materiałowej oraz odżywienie i zabezpieczenie skóry.',
+    highlights: [
+      'Pranie ekstrakcyjne foteli i wykładzin',
+      'Bezpieczne czyszczenie i matowe wykończenie skór',
+      'Pielęgnacja plastików, ekranów i detali kokpitu',
+    ],
+  },
+  {
+    id: 'ppf',
+    title: 'Zabezpieczenie folią PPF',
+    badge: 'Do dopasowania pod Państwa ofertę',
+    description:
+      'Ochrona najbardziej narażonych elementów karoserii przed uderzeniami kamieni i otarciami parkingowymi.',
+    highlights: [
+      'Strefy frontowe, reflektory, progi i wnęki klamek',
+      'Samoregeneracja drobnych rys pod wpływem ciepła',
+      'Zakres oklejania dobierany indywidualnie',
+    ],
+  },
+  {
+    id: 'reflektory',
+    title: 'Renowacja reflektorów i detali',
+    badge: 'Do dopasowania pod Państwa ofertę',
+    description:
+      'Przywrócenie przejrzystości zmatowiałych kloszy lamp oraz zabezpieczenie przed ponownym żółknięciem.',
+    highlights: [
+      'Szlifowanie, polerowanie i zabezpieczenie UV',
+      'Wyraźna poprawa estetyki i widoczności po zmroku',
+      'Ochrona szyb powłoką hydrofobową',
+    ],
+  },
+];
+
+export const DETAILING_PACKAGES: PackageOption[] = [
+  {
+    id: 'refresh',
+    name: 'Pakiet Odświeżenie',
+    subtitle: 'Dla aut wymagających czystości i blasku',
+    priceLabel: 'Wycena indywidualna',
+    items: [
+      'Wieloetapowe mycie detailingowe z dekontaminacją',
+      'Jednoetapowe odświeżenie lakieru (One Step)',
+      'Dokładne odkurzanie i pielęgnacja wnętrza',
+      'Zabezpieczenie lakieru woskiem lub szybkim sealantem',
+    ],
+  },
+  {
+    id: 'ceramika',
+    name: 'Pakiet Korekta + Ceramika',
+    subtitle: 'Najlepsza ochrona i głęboki połysk lakieru',
+    priceLabel: 'Wycena indywidualna',
+    items: [
+      'Pełne oczyszczenie i przygotowanie karoserii',
+      'Wieloetapowa korekta lakieru dopasowana do stanu auta',
+      'Aplikacja wybranej powłoki ceramicznej lub kwarcowej',
+      'Zabezpieczenie szyb i felg oraz instrukcja pielęgnacji',
+    ],
+  },
+  {
+    id: 'wnetrze-kompleks',
+    name: 'Pakiet Czyste Wnętrze',
+    subtitle: 'Kompleksowa regeneracja kabiny pojazdu',
+    priceLabel: 'Wycena indywidualna',
+    items: [
+      'Pranie tapicerki materiałowej lub czyszczenie skóry',
+      'Impregnacja powierzchni i neutralizacja zapachów',
+      'Czyszczenie podsufitki, nawiewów i prowadnic',
+      'Bezpieczne dressingi bez tłustego połysku',
+    ],
+  },
+];
+
+export const GALLERY_ITEMS: GalleryItem[] = [
+  {
+    id: 'korekta-maska',
+    title: 'Korekta lakieru i wyprowadzenie głębi koloru',
+    category: 'Korekta lakieru',
+    image: './images/gallery-polish.jpg',
+    caption: 'Przykładowe ujęcie poglądowe — zastąpimy je zdjęciem Państwa realizacji.',
+  },
+  {
+    id: 'ceramika-krople',
+    title: 'Efekt hydrofobowy po aplikacji powłoki ceramicznej',
+    category: 'Ceramika',
+    image: './images/gallery-ceramic.jpg',
+    caption: 'Przykładowe ujęcie poglądowe — zastąpimy je zdjęciem Państwa realizacji.',
+  },
+  {
+    id: 'wnetrze-skora',
+    title: 'Czyszczenie i matowa impregnacja skórzanej tapicerki',
+    category: 'Wnętrze',
+    image: './images/gallery-interior.jpg',
+    caption: 'Przykładowe ujęcie poglądowe — zastąpimy je zdjęciem Państwa realizacji.',
+  },
+  {
+    id: 'felgi-detale',
+    title: 'Detailing felg, zacisków i wykończenie detali',
+    category: 'Detale',
+    image: './images/gallery-wheels.jpg',
+    caption: 'Przykładowe ujęcie poglądowe — zastąpimy je zdjęciem Państwa realizacji.',
+  },
+];
+
+export const TRUST_PILLARS = [
+  {
+    title: 'Bezpośredni kontakt z wykonawcą',
+    text: 'Rozmawiasz bezpośrednio z osobą, która będzie pracować przy Twoim aucie — bez pośredników i niedomówień.',
+  },
+  {
+    title: 'Indywidualna ocena stanu auta',
+    text: 'Każdy lakier i wnętrze ma inną historię — dobieramy zakres prac do realnych potrzeb zamiast gotowych schematów.',
+  },
+  {
+    title: 'Przejrzysty kosztorys przed startem',
+    text: 'Przed oddaniem kluczyków znasz dokładny zakres usługi, czas realizacji i ustaloną cenę.',
+  },
+  {
+    title: 'Praca z poszanowaniem każdego detalu',
+    text: 'Bezpieczna chemia o neutralnym pH, staranne zabezpieczenie elementów wrażliwych i czyste wydanie samochodu.',
+  },
+];
