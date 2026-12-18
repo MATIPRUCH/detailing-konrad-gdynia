@@ -138,7 +138,7 @@ export function BeforeAfterSlider({ cases }: BeforeAfterSliderProps) {
               src={current.afterImage}
               alt={current.afterAlt}
               draggable={false}
-              className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+              className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
             />
 
             {/* Clipped top layer (LEFT side): PRZED (before state) */}
@@ -147,7 +147,7 @@ export function BeforeAfterSlider({ cases }: BeforeAfterSliderProps) {
               alt={current.beforeAlt}
               draggable={false}
               style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
-              className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+              className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
             />
 
             {/* Corner Labels */}
