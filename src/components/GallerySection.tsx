@@ -5,10 +5,9 @@ import { GALLERY_ITEMS, type GalleryCategory, type GalleryItem } from '../data/d
 
 const CATEGORIES: GalleryCategory[] = [
   'Wszystkie',
-  'Korekta lakieru',
-  'Ceramika',
-  'Wnętrze',
-  'Detale',
+  'Reflektory',
+  'Lakier i nadwozie',
+  'Felgi',
 ];
 
 export function GallerySection() {
@@ -35,10 +34,10 @@ export function GallerySection() {
               Efekty prac / Galeria
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-2 tracking-tight">
-              Detale, które widać z bliska
+              Rzeczywiste realizacje z galerii studia
             </h2>
             <p className="mt-2 text-sm text-[#9CA3AF] max-w-xl">
-              Przykładowa prezentacja możliwości studia. Po potwierdzeniu projektu wstawimy tutaj rzeczywiste zdjęcia Państwa realizacji.
+              Wybrane zdjęcia z publicznej wizytówki studia w Google Maps. Po potwierdzeniu wdrożenia możemy dodać kolejne ujęcia w pełnej rozdzielczości.
             </p>
           </motion.div>
 
@@ -89,7 +88,7 @@ export function GallerySection() {
                     alt={item.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0B0D]/70 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0B0D]/80 via-[#0A0B0D]/15 to-transparent" />
                   <div className="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#0A0B0D]/75 border border-white/15 text-white flex items-center justify-center group-hover:bg-[#D99B52] group-hover:text-[#0A0B0D] transition-colors">
                     <Maximize2 className="w-4 h-4" />
                   </div>

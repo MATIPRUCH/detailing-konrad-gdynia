@@ -13,6 +13,7 @@ import {
   Camera,
 } from 'lucide-react';
 import {
+  BEFORE_AFTER_CASES,
   CLIENT_EMAIL,
   CLIENT_MAILTO,
   CLIENT_MAPS_URL,
@@ -21,6 +22,7 @@ import {
   DETAILING_SERVICES,
   TRUST_PILLARS,
 } from './data/detailingData';
+import { BeforeAfterSlider } from './components/BeforeAfterSlider';
 import { GallerySection } from './components/GallerySection';
 import { QuoteModal } from './components/QuoteModal';
 
@@ -37,7 +39,7 @@ export default function App() {
     <div className="min-h-screen bg-[#0A0B0D] text-[#F5F6F8]">
       {/* Preview notice top bar */}
       <div className="bg-[#121418] border-b border-white/10 px-4 py-2 text-center text-xs text-[#9CA3AF]">
-        Wstępny bezpłatny podgląd strony dla <strong className="text-white">{CLIENT_NAME}</strong> — po akceptacji uzupełnimy numer telefonu, zdjęcia i podepniemy docelową domenę.
+        Wstępny bezpłatny podgląd strony dla <strong className="text-white">{CLIENT_NAME}</strong> — po potwierdzeniu podepniemy potwierdzony telefon, adres i domenę <strong className="text-white">.pl</strong>.
       </div>
 
       {/* Header */}
@@ -58,6 +60,9 @@ export default function App() {
           </a>
 
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#9CA3AF]">
+            <a href="#przed-po" className="hover:text-white transition-colors">
+              Przed / Po
+            </a>
             <a href="#uslugi" className="hover:text-white transition-colors">
               Usługi
             </a>
@@ -93,7 +98,7 @@ export default function App() {
 
       <main>
         {/* Hero */}
-        <section className="relative pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
+        <section className="relative pt-10 pb-14 sm:pt-14 sm:pb-20 overflow-hidden">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <motion.div
@@ -112,7 +117,7 @@ export default function App() {
                 </h1>
 
                 <p className="mt-5 text-base sm:text-lg text-[#9CA3AF] leading-relaxed max-w-xl">
-                  Profesjonalna pielęgnacja samochodów w Gdyni. Korekta lakieru, powłoki ceramiczne i&nbsp;kwarcowe oraz dokładne czyszczenie wnętrza — z&nbsp;indywidualnym podejściem do każdego auta.
+                  Profesjonalna pielęgnacja samochodów w Gdyni. Korekta lakieru, powłoki ceramiczne i&nbsp;kwarcowe, regeneracja reflektorów oraz dokładne czyszczenie wnętrza.
                 </p>
 
                 <div className="mt-7 flex flex-col sm:flex-row gap-3 sm:items-center">
@@ -121,15 +126,15 @@ export default function App() {
                     onClick={() => openQuote('')}
                     className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#D99B52] hover:bg-[#C6863B] text-[#0A0B0D] font-bold text-sm sm:text-base transition-colors cursor-pointer"
                   >
-                    Zadzwoń / Umów wycenę
+                    Umów wycenę
                     <ArrowRight className="w-4 h-4" />
                   </button>
 
                   <a
-                    href="#uslugi"
+                    href="#przed-po"
                     className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#121418] border border-white/15 hover:border-[#D99B52] text-white font-semibold text-sm sm:text-base transition-colors"
                   >
-                    Zobacz usługi
+                    Zobacz efekty Przed / Po
                   </a>
                 </div>
 
@@ -154,17 +159,23 @@ export default function App() {
                 transition={{ duration: 0.55, delay: 0.08 }}
                 className="lg:col-span-6"
               >
-                <div className="aspect-[4/3] w-full rounded-2xl overflow-hidden border border-white/15 bg-[#121418] shadow-2xl">
+                <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-white/15 bg-[#121418] shadow-2xl">
                   <img
                     src="./images/hero-detailing.jpg"
-                    alt="Car Detailing Konrad Lichtenstein — Gdynia"
+                    alt="Studio auto detailingu — zdjęcie poglądowe"
                     className="w-full h-full object-cover"
                   />
+                  <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-[#0A0B0D]/80 backdrop-blur-sm border border-white/15 text-[11px] text-[#D1D5DB]">
+                    Zdjęcie poglądowe
+                  </span>
                 </div>
               </motion.div>
             </div>
           </div>
         </section>
+
+        {/* Interactive Before / After Slider (Real Google Maps Client Photos) */}
+        <BeforeAfterSlider cases={BEFORE_AFTER_CASES} />
 
         {/* Services */}
         <section id="uslugi" className="py-16 sm:py-24 border-t border-white/10">
@@ -380,9 +391,9 @@ export default function App() {
                     <div className="flex items-start gap-3">
                       <MapPin className="w-5 h-5 text-[#D99B52] shrink-0 mt-0.5" />
                       <div>
-                        <div className="font-semibold text-white">Gdynia (Chwarzno-Wiczlino)</div>
+                        <div className="font-semibold text-white">Gdynia / Suchy Dwór</div>
                         <div className="text-[#9CA3AF]">
-                          ul. Apollina 31, 81-601 Gdynia (adres rejestrowy · dokładna lokalizacja dojazdu do potwierdzenia)
+                          Dokładny adres stanowiska i dojazd do potwierdzenia przy uruchomieniu strony
                         </div>
                       </div>
                     </div>
@@ -443,7 +454,7 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Clean Location Card (zero third-party tracking/cookie warnings) */}
+              {/* Clean Location Card */}
               <div className="lg:col-span-6 bg-[#121418] rounded-2xl border border-white/10 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
                 <div className="relative z-10">
                   <span className="inline-block px-3 py-1 rounded-full bg-[#D99B52]/15 text-[#D99B52] text-xs font-semibold">
@@ -461,7 +472,7 @@ export default function App() {
                   <div>
                     <div className="text-xs text-[#9CA3AF]">Rejon realizacji usług</div>
                     <div className="text-base font-bold text-white mt-0.5">
-                      Gdynia · Chwarzno-Wiczlino / okolice
+                      Gdynia · Chwarzno-Wiczlino / Suchy Dwór
                     </div>
                   </div>
                   <a
@@ -487,7 +498,7 @@ export default function App() {
             <span className="font-semibold text-white">{CLIENT_NAME}</span> · Gdynia
           </div>
           <div>
-            Wstępny bezpłatny podgląd projektu — tę informację usuniemy przy uruchomieniu na Państwa domenie.
+            Wstępny bezpłatny podgląd projektu — po potwierdzeniu wstawimy docelowy numer telefonu, adres oraz domenę .pl.
           </div>
         </div>
       </footer>

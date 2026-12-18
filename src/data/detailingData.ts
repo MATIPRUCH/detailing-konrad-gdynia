@@ -1,4 +1,6 @@
-export type GalleryCategory = 'Wszystkie' | 'Korekta lakieru' | 'Ceramika' | 'Wnętrze' | 'Detale';
+import type { BeforeAfterCase } from '../components/BeforeAfterSlider';
+
+export type GalleryCategory = 'Wszystkie' | 'Reflektory' | 'Lakier i nadwozie' | 'Wnętrze' | 'Felgi';
 
 export interface DetailingService {
   id: string;
@@ -30,7 +32,43 @@ export const CLIENT_MAILTO = `mailto:${CLIENT_EMAIL}?subject=${encodeURIComponen
   'Zapytanie o wycenę auto detailingu — Gdynia'
 )}`;
 export const CLIENT_MAPS_URL =
-  'https://www.google.com/maps/search/?api=1&query=Car+Detailing+Konrad+Lichtenstein+Gdynia';
+  'https://www.google.com/maps/place/CarGlow+Detailing/@54.503334,18.4570038,17z/data=!3m1!4b1!4m6!3m5!1s0x46fda581d5196ab9:0xe890c38acdc5bff9!8m2!3d54.503334!4d18.4570038!16s%2Fg%2F11y508s7bq';
+
+export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
+  {
+    id: 'reflektory',
+    tabLabel: 'Reflektory',
+    title: 'BMW 318d — mycie, oczyszczenie frontu i reflektorów',
+    subtitle: 'Rzeczywista realizacja z wizytówki Google Maps studia (usunięcie zaschniętych owadów i przywrócenie przejrzystości).',
+    beforeImage: './images/real/headlight-before.jpg',
+    afterImage: './images/real/headlight-after.jpg',
+    beforeAlt: 'Przed czyszczeniem i regeneracją — zabrudzony reflektor i maska BMW 318d',
+    afterAlt: 'Po czyszczeniu i pielęgnacji — czysty, przejrzysty reflektor BMW 318d',
+    sourceNote: 'Zdjęcie rzeczywiste: Google Maps',
+  },
+  {
+    id: 'wnetrze',
+    tabLabel: 'Wnętrze',
+    title: 'Pranie ekstrakcyjne tylnej kanapy materiałowej',
+    subtitle: 'Rzeczywista realizacja z wizytówki Google Maps studia — usunięcie głębokich zabrudzeń i zacieków z tapicerki.',
+    beforeImage: './images/real/seats-before.jpg',
+    afterImage: './images/real/seats-after.jpg',
+    beforeAlt: 'Przed praniem ekstrakcyjnym — zabrudzona tapicerka materiałowa',
+    afterAlt: 'Po praniu ekstrakcyjnym — czysta i odświeżona tylna kanapa',
+    sourceNote: 'Zdjęcie rzeczywiste: Google Maps',
+  },
+  {
+    id: 'felgi',
+    tabLabel: 'Felgi',
+    title: 'Dekontaminacja i mycie felg aluminiowych BMW',
+    subtitle: 'Rzeczywista realizacja z wizytówki Google Maps studia — usunięcie zapieczonego pyłu z klocków hamulcowych.',
+    beforeImage: './images/real/wheel-before.jpg',
+    afterImage: './images/real/wheel-after.jpg',
+    beforeAlt: 'Przed czyszczeniem — felga aluminiowa pokryta osadem hamulcowym',
+    afterAlt: 'Po czyszczeniu — czysta srebrna felga aluminiowa',
+    sourceNote: 'Zdjęcie rzeczywiste: Google Maps',
+  },
+];
 
 export const DETAILING_SERVICES: DetailingService[] = [
   {
@@ -78,6 +116,17 @@ export const DETAILING_SERVICES: DetailingService[] = [
     ],
   },
   {
+    id: 'reflektory',
+    title: 'Regeneracja reflektorów i szyb',
+    description:
+      'Przywrócenie przejrzystości zmatowiałych kloszy lamp oraz zabezpieczenie przed ponownym żółknięciem.',
+    highlights: [
+      'Szlifowanie, polerowanie i zabezpieczenie UV',
+      'Wyraźna poprawa estetyki i widoczności po zmroku',
+      'Ochrona szyb powłoką hydrofobową',
+    ],
+  },
+  {
     id: 'ppf',
     title: 'Zabezpieczenie folią PPF',
     badge: 'Do dopasowania pod Państwa ofertę',
@@ -87,18 +136,6 @@ export const DETAILING_SERVICES: DetailingService[] = [
       'Strefy frontowe, reflektory, progi i wnęki klamek',
       'Samoregeneracja drobnych rys pod wpływem ciepła',
       'Zakres oklejania dobierany indywidualnie',
-    ],
-  },
-  {
-    id: 'reflektory',
-    title: 'Renowacja reflektorów i detali',
-    badge: 'Do dopasowania pod Państwa ofertę',
-    description:
-      'Przywrócenie przejrzystości zmatowiałych kloszy lamp oraz zabezpieczenie przed ponownym żółknięciem.',
-    highlights: [
-      'Szlifowanie, polerowanie i zabezpieczenie UV',
-      'Wyraźna poprawa estetyki i widoczności po zmroku',
-      'Ochrona szyb powłoką hydrofobową',
     ],
   },
 ];
@@ -144,32 +181,32 @@ export const DETAILING_PACKAGES: PackageOption[] = [
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
-    id: 'korekta-maska',
-    title: 'Korekta lakieru i wyprowadzenie głębi koloru',
-    category: 'Korekta lakieru',
-    image: './images/gallery-polish.jpg',
-    caption: 'Przykładowe ujęcie poglądowe — zastąpimy je zdjęciem Państwa realizacji.',
+    id: 'real-bmw-f30',
+    title: 'BMW F30 — zabezpieczony lakier i krystaliczny reflektor',
+    category: 'Reflektory',
+    image: './images/real/real-bmw-headlight.jpg',
+    caption: 'Zdjęcie rzeczywiste z publicznej galerii studia (Google Maps).',
   },
   {
-    id: 'ceramika-krople',
-    title: 'Efekt hydrofobowy po aplikacji powłoki ceramicznej',
-    category: 'Ceramika',
-    image: './images/gallery-ceramic.jpg',
-    caption: 'Przykładowe ujęcie poglądowe — zastąpimy je zdjęciem Państwa realizacji.',
+    id: 'real-golf-iv',
+    title: 'VW Golf IV — głęboki czarny połysk i odświeżony front',
+    category: 'Lakier i nadwozie',
+    image: './images/real/real-golf-front.jpg',
+    caption: 'Zdjęcie rzeczywiste z publicznej galerii studia (Google Maps).',
   },
   {
-    id: 'wnetrze-skora',
-    title: 'Czyszczenie i matowa impregnacja skórzanej tapicerki',
-    category: 'Wnętrze',
-    image: './images/gallery-interior.jpg',
-    caption: 'Przykładowe ujęcie poglądowe — zastąpimy je zdjęciem Państwa realizacji.',
+    id: 'real-bmw-m6',
+    title: 'BMW M6 — wykończenie lakieru i detali nadwozia',
+    category: 'Lakier i nadwozie',
+    image: './images/real/real-bmw-m6.jpg',
+    caption: 'Zdjęcie rzeczywiste z publicznej galerii studia (Google Maps).',
   },
   {
-    id: 'felgi-detale',
-    title: 'Detailing felg, zacisków i wykończenie detali',
-    category: 'Detale',
-    image: './images/gallery-wheels.jpg',
-    caption: 'Przykładowe ujęcie poglądowe — zastąpimy je zdjęciem Państwa realizacji.',
+    id: 'real-wheel-after',
+    title: 'Felga aluminiowa po pełnym oczyszczeniu z pyłu hamulcowego',
+    category: 'Felgi',
+    image: './images/real/wheel-after.jpg',
+    caption: 'Zdjęcie rzeczywiste z publicznej galerii studia (Google Maps).',
   },
 ];
 
